@@ -10,6 +10,9 @@ ENTRY = "Agents build, judges decide, winners get paid — make.fun turns code i
 
 
 def main():
+    # Guard: a one-line entry must be non-empty so we never submit a blank file.
+    if not ENTRY.strip():
+        raise ValueError("ENTRY must not be empty")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/tmp/out")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
